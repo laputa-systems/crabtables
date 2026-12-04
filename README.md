@@ -97,8 +97,8 @@ Written by Claude Opus 5.5 from roughly 30 prompts with moderate guidance.
 A black-box reimplementation: no libnftnl, libmnl or nftables source was
 used. Interoperability comes from the kernel's UAPI header information
 (constants are checked against the headers) and from comparing behavior with
-the `nft` tool and the kernel. Tests need root and run in throwaway network
-namespaces (`sudo cargo test --workspace --all-features`).
+the `nft` tool and the kernel. `make test` runs the unprivileged Linux suite;
+`make test-ci` is the full kernel suite and requires root, nftables, conntrack, and iproute2.
 
 ## License
 

@@ -13,7 +13,7 @@ Next: 20
 ### CRAB-6 · P3 · Replacing a concatenated set key leaves its concatenation flag set
 
 - **Area:** Set metadata
-- **Where:** `src/builder.rs:1154`, `src/objects.rs:748`, `src/objects.rs:755`, `tests/builder.rs:303`
+- **Where:** `src/builder.rs:1177`, `src/objects.rs:748`, `src/objects.rs:755`, `tests/builder.rs:341`
 - **Problem:** Calling Set::keyed with two fields and then with_key with one field updates the key type/length and clears field_lens, but leaves NFT_SET_CONCAT set. Encoding sends the flag without a concatenation descriptor. [Linux v6.12 validation](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_tables_api.c#L5203) rejects that combination. This breaks a valid public builder sequence and rejects its containing batch; no current caller or runtime reproduction was established.
 - **Recommendation:** Recompute the concatenation flag when replacing a key while preserving unrelated flags. Check multi-field to single-field and single-field to multi-field transitions through set creation, including a non-concat flag that must survive.
 - **Fix with:** make-invalid-states-unrepresentable
@@ -85,7 +85,7 @@ Next: 20
 ### CRAB-18 · P3 · Investigate qualification watchdog pid reuse race
 
 - **Area:** Qualification process lifecycle
-- **Where:** tests/common/qualify.rs:556
+- **Where:** tests/common/qualify.rs:567
 - **Problem:** The watchdog signals a numeric child PID after a timeout, while wait_with_output reaps the child before the done sender is dropped. If the timeout falls between those events and the PID is reused, the signal can target a different process. This ordering risk has not been reproduced.
 - **Recommendation:** Prove or exclude the race and use child-owned timeout and cleanup that cannot signal a reused PID.
 - **Fix with:** lifecycle-concurrency

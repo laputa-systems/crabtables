@@ -6,7 +6,7 @@ Status: draft
 
 Qualify each supported deployment profile by running equivalent policies and traffic through `nft`, `nfcrt`, and the typed crabtables API. Compare observable packet decisions, NAT mappings, conntrack state, and failed updates. Primary-firewall qualification requires executed evidence for the selected profile and resolution of unexplained differences.
 
-This RFC specifies work to implement. It does not certify the current code or claim that the proposed tests have run.
+The Design sections specify the work; Implemented and Findings report the implementation and results.
 
 ## Motivation
 
@@ -89,7 +89,7 @@ Use deterministic scenarios for state transitions and seeded generation for expr
 
 A qualification result records the profile, commands, case inventory, seeds, execution/skips/failures, raw and normalized rulesets, packet observations, conntrack snapshots, and minimized divergences. Do not turn a passing retry into a passing case. Demonstrate that the harness detects plausible faults such as a dropped NAT statement, an overwritten concatenation register, and a split transaction before trusting it as a gate.
 
-The existing baseline commands remain `python3 scripts/check-constants.py` and, on a capable isolated Linux test host, `sudo cargo test --workspace --all-features`. They do not execute the proposed qualification matrix until that work is implemented. The review environment checked 716 UAPI constants successfully, but lacked Rust and nft and denied network namespace creation.
+At the design review, the baseline commands were `python3 scripts/check-constants.py` and, on a capable isolated Linux test host, `sudo cargo test --workspace --all-features`; they did not execute the proposed qualification matrix. The review environment checked 716 UAPI constants successfully, but lacked Rust and nft and denied network namespace creation.
 
 Qualification passes only when all required rows execute, the declared generated-case budget has no unexplained divergence, failures leave the expected policy intact, and every reported outcome is justified. Keep a deployment profile unqualified while any of those conditions is unmet.
 
