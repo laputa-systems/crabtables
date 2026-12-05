@@ -33,7 +33,7 @@ jobs:
           DEBIAN_FRONTEND: noninteractive
         run: |
           apt-get update -qq
-          apt-get install -y -qq nftables conntrack iproute2 python3 netbase
+          apt-get install -y -qq nftables conntrack iproute2 python3 netbase musl
       - uses: laputa-systems/buildlib/setup@232ff3c587ba7561129c22dbec21348ec315a534 # v0.9.0
         with:
           tools: kache
