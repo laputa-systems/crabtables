@@ -59,8 +59,8 @@ Next: 20
 
 - **Area:** verification
 - **Where:** tests/fuzz.rs, tests/lang_compile.rs, tests/lang_json.rs, tests/lang_list.rs, tests/roundtrip.rs, cli/tests/compat.rs
-- **Problem:** On OrbStack 7.2.12 aarch64 without a module tree, nft rejects dup and fwd operations with No such file or directory. The admission revision 76765cf fails these same suite cases. Hosted Linux kernel verification is needed; no passing isolated rerun has been established locally.
-- **Recommendation:** Run the affected integration cases on a Linux kernel with nft forward and duplicate support and document the required kernel features.
+- **Problem:** On OrbStack 7.2.12 aarch64 without a module tree, nft rejects dup and fwd operations with No such file or directory. The admission revision 76765cf fails these same suite cases, and no passing isolated local rerun has been established. Hosted Linux verification passes at b331ceb: CI run 49121645298 (ubuntu-26.04, make test-ci) runs the fuzz, lang_compile, lang_json, lang_list, roundtrip and compat suites green.
+- **Recommendation:** Document the nft forward and duplicate kernel features these suites require and the local module-tree limitation, keeping the hosted CI result as the verification evidence.
 - **Fix with:** root-cause
 - **Effort:** S
 
@@ -68,8 +68,8 @@ Next: 20
 
 - **Area:** verification
 - **Where:** cli/tests/compat.rs:2004
-- **Problem:** monitor_cli fails on OrbStack Linux 7.2.12 aarch64 at admission revision 76765cf and the candidate: the reference and candidate monitor output differ in delete events. Cause and passing isolated rerun are unverified.
-- **Recommendation:** Reproduce in isolation and on the hosted kernel, then determine whether timing or kernel behavior explains the difference.
+- **Problem:** monitor_cli fails on OrbStack Linux 7.2.12 aarch64 at admission revision 76765cf and the candidate: the reference and candidate monitor output differ in delete events. Cause and passing isolated local rerun remain unverified. Hosted Linux CI passes monitor_cli at b331ceb (run 49121645298).
+- **Recommendation:** Reproduce in isolation on the OrbStack kernel, then determine whether timing or that kernel's behavior explains the difference from the passing hosted run.
 - **Fix with:** root-cause
 - **Effort:** S
 
