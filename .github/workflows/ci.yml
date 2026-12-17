@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install test tools
@@ -34,17 +34,5 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq nftables conntrack iproute2 python3 netbase
-      - uses: laputa-systems/buildlib/setup@v0.15.0
-        with:
-          tools: kache
-          lock: .github/tools.lock.json
-      - id: repomod-kache
-        uses: laputa-systems/buildlib/kache-restore@v0.15.0
-        with:
-          target: native
-      - name: test
+      - name: run the tests
         run: make test-ci
-      - uses: laputa-systems/buildlib/kache-save@v0.15.0
-        with:
-          key: ${{ steps.repomod-kache.outputs.key }}
-          cache-hit: ${{ steps.repomod-kache.outputs.cache-hit }}
