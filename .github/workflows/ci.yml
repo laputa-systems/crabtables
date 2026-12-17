@@ -34,9 +34,5 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq nftables conntrack iproute2 python3 netbase
-      - uses: laputa-systems/buildlib/setup@v0.15.0
-        with:
-          tools: kache
-          lock: .github/tools.lock.json
       - name: test
         run: make test-ci

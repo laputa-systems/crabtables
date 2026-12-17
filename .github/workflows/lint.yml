@@ -18,6 +18,7 @@ defaults:
 jobs:
   lint:
     name: lint
+    timeout-minutes: 60
     runs-on: ubuntu-26.04-arm
     permissions:
       contents: read
