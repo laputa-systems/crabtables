@@ -18,13 +18,22 @@ defaults:
 jobs:
   ci:
     name: ci
-    runs-on: ubuntu-26.04-arm
+    runs-on: ubuntu-26.04
+    container:
+      image: rust:1-trixie@sha256:223cc32ddca8f3ee90c436dbc94b6b5f052ea7f9653c5201e9612f08ad7d21b8
+      options: --privileged
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install test tools
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq nftables conntrack iproute2 python3 netbase
       - uses: laputa-systems/buildlib/setup@v0.15.0
         with:
           tools: kache
@@ -33,8 +42,8 @@ jobs:
         uses: laputa-systems/buildlib/kache-restore@v0.15.0
         with:
           target: native
-      - name: lint
-        run: make lint
+      - name: test
+        run: make test-ci
       - uses: laputa-systems/buildlib/kache-save@v0.15.0
         with:
           key: ${{ steps.repomod-kache.outputs.key }}
