@@ -19,9 +19,6 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-26.04
-    container:
-      image: rust:1-trixie@sha256:223cc32ddca8f3ee90c436dbc94b6b5f052ea7f9653c5201e9612f08ad7d21b8
-      options: --privileged
     permissions:
       contents: read
     steps:
@@ -34,5 +31,9 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq nftables conntrack iproute2 python3 netbase
+      - uses: laputa-systems/buildlib/setup@v0.15.0
+        with:
+          tools: kache
+          lock: .github/tools.lock.json
       - name: test
         run: make test-ci
