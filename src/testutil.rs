@@ -1,4 +1,5 @@
 use std::io;
+use std::os::fd::AsRawFd;
 use std::thread::JoinHandle;
 use std::time::Duration;
 
@@ -75,6 +76,9 @@ impl Peer {
     pub(crate) fn new() -> Self {
         let mut sock = NlSocket::new(NETLINK_NETFILTER).unwrap();
         let portid = sock.bind_auto().unwrap().port_number();
+        // A client that reads a faulty reply before sending its sentinel gives
+        // up without sending it.
+        crate::socket::set_recv_timeout(sock.as_raw_fd(), Some(PEER_TIMEOUT)).unwrap();
         Peer { sock, portid }
     }
 
@@ -128,6 +132,7 @@ impl Peer {
 }
 
 pub(crate) const TIMEOUT: Duration = Duration::from_millis(500);
+const PEER_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// The outcome every transport must report for `sc`, the sync and the async
 /// one alike.
