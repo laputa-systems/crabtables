@@ -52,6 +52,11 @@ fn run_all(
                 command.stdin(std::fs::File::open(dir.join(name)).unwrap());
             }
             command.args(&args).current_dir(&dir);
+            // The namespace reaches no DNS server, and the rulesets under test
+            // can drop queries to a loopback one, so each address that `nft -N`
+            // looks up would wait out the resolver's timeout.
+            // `/etc/hosts` still answers.
+            command.env("RES_OPTIONS", "attempts:0");
             if unprivileged {
                 command.uid(65534).gid(65534);
             }
