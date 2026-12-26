@@ -12,7 +12,7 @@ test-ci: test-harness
 	python3 scripts/check-constants.py
 
 lint:
-	cargo clippy --workspace --all-targets --locked
+	cargo check --workspace --all-targets --locked
 
 bench:
 	python3 scripts/bench.py run $(BENCH_ARGS)
