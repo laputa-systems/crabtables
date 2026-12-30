@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-17"
+  },
+  "title": "Investigate intermittent owned table teardown failure",
+  "priority": "P3",
+  "state": "open",
+  "problem": "On OrbStack Linux 7.2.12, owner_table_disappears_with_socket failed in 2 of 10 full-suite runs because the table remained after its socket closed. The admission full run and ten isolated admission runs passed. Pre-existence and cause remain unproven; the parent treats a single occurrence in a run as a host flake. Where: tests/manage.rs:249.",
+  "recommendation": "Reproduce the failure under load and distinguish delayed kernel teardown from a product defect before changing the test or socket behavior.",
+  "scope": [
+    "tests/manage.rs"
+  ]
+}

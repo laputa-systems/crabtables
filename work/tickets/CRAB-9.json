@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-9"
+  },
+  "title": "monitor_trace fails intermittently on unmatched packet shapes",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The test tolerates extra nfcrt trace lines only when their shape matches a line nft printed. When nfcrt's run catches a packet kind nft's run missed (observed: a TCP RST to a closed port, with its `in`/`out` packet, policy and drop-rule lines), the test fails. It failed 2 of 3 runs at `289be0d`, before the CRAB-1..5 fixes, so the failure is in the test, not the trace decoder. Where: `cli/tests/compat.rs` (`monitor_trace`).",
+  "recommendation": "Make the traffic deterministic for both runs (send the same fixed packet set after both monitors are ready, and wait for the expected count) instead of widening the shape tolerance; keep the nft equality check on every line.",
+  "scope": [
+    "cli/tests/compat.rs"
+  ]
+}

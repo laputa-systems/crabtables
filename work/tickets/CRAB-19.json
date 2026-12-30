@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-19"
+  },
+  "title": "Measure packet workload and resource costs",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The benchmarks cover rule and set loading, listing, and transaction latency, but do not measure packet throughput or tail latency, CPU per packet, memory, or attribution for realistic traffic. The upstream benchmark reports three-run medians without interleaved baseline comparison or a performance gate.",
+  "recommendation": "Add a representative packet workload with correctness and completed-work checks, paired baseline measurements, and CPU and memory attribution before using it to make performance claims.",
+  "scope": [
+    "examples/bench.rs",
+    "examples/bench_change.rs"
+  ]
+}

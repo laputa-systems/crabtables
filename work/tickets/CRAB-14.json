@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-14"
+  },
+  "title": "Investigate huge batch response loss on OrbStack kernel",
+  "priority": "P3",
+  "state": "open",
+  "problem": "On privileged OrbStack Linux 7.2.12 aarch64, every_error_of_a_huge_batch_is_reported and known_issues::many_responses fail because responses_lost is true. Both also fail in the full suite at admission revision 76765cf; the former fails in isolation. The parent reports the upstream full suite passed on the hosted Linux kernel. The receive buffer estimate is unchanged from upstream; no passing isolated local rerun has been established. Where: tests/errors.rs:270, src/batch.rs:574.",
+  "recommendation": "Reproduce on a supported Linux host and identify the response loss before changing the upstream implementation or accepting the test as flaky.",
+  "scope": [
+    "tests/errors.rs",
+    "src/batch.rs"
+  ]
+}

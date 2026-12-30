@@ -1,0 +1,22 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-7"
+  },
+  "title": "Qualify packet behavior and failed updates against nft before primary firewall use",
+  "priority": "P2",
+  "state": "open",
+  "problem": "The paired suite runs the same policies and traffic through nft, nfcrt, and the typed API for local and routed IPv4/IPv6 filtering, NAT, conntrack (NEW/ESTABLISHED, RELATED, INVALID, original/reply selectors, ct mark and meta mark propagation, zones, NOTRACK), stateful and large mixed successful updates under tagged continuing traffic, rejected updates, and CLI boundaries including JSON `get`/`describe` (profile: the pinned image's kernel with its Debian trixie nft 1.1.x), with a seeded budget of 40 mark ranges, 40 prefixes plus an interval set, and 14 concatenation keys, and records an evidence file. It detects an injected dropped NAT statement, dropped ct/zone/notrack statements, an unmasked concatenation key, and non-atomic replacements. Every required row executes and the image profile is qualified: the evidence reports `qualified: true` (102 cases, 100 passed, 2 intentional, none failed, skipped or known). The five divergences recorded earlier are resolved and their fixtures are ordinary cases: D5 `get element` on a map, D6 `describe` of an unknown word, D7 `get` of an element added in the same file (nfcrt now runs element queries against the ruleset before the input, as nft, so the input fails and nothing is applied), D8 a keyword as a chain name, D9 a full-width mask in a concatenation key. CRAB-7-D3 (`list` inside a replacement file shows nft's pre-commit cache) is a deliberate design difference reported as `intentional` with its written justification and does not block. Remaining: execution on the production kernel/nft pair if it differs from the image's. Nft itself crashes on JSON input with `list` and leaks a few packets while swapping base chains, so those rows judge nfcrt against fixture expectations or a packet budget. Where: `cli/tests/qualify.rs`, `tests/common/qualify.rs`, `tests/lang_compile.rs:18`, `cli/tests/compat.rs:27`, `tests/conntrack.rs:427`, `tests/forward.rs:172`, `tests/errors.rs:17`, `tests/errors.rs:145`.",
+  "recommendation": "Run the suite on the production kernel/nft pair and keep it qualified (`QUALIFY_STRICT=1` fails otherwise). Keep the CRAB-4 library-level transaction-outcome tests as the fault coverage. Delete the RFC once its contract moves to owning documentation. Design: [Draft RFC](docs/rfc/CRAB-7-nft-differential-qualification.md)",
+  "scope": [
+    "cli/tests/qualify.rs",
+    "tests/common/qualify.rs",
+    "tests/lang_compile.rs",
+    "cli/tests/compat.rs",
+    "tests/conntrack.rs",
+    "tests/forward.rs",
+    "tests/errors.rs"
+  ]
+}
