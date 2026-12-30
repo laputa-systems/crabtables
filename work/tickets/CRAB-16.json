@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-16"
+  },
+  "title": "Investigate monitor comparison on OrbStack kernel",
+  "priority": "P3",
+  "state": "open",
+  "problem": "monitor_cli fails on OrbStack Linux 7.2.12 aarch64 at admission revision 76765cf and the candidate: the reference and candidate monitor output differ in delete events. Cause and passing isolated local rerun remain unverified. Hosted Linux CI passes monitor_cli at b331ceb (run 49121645298). Where: cli/tests/compat.rs:2004.",
+  "recommendation": "Reproduce in isolation on the OrbStack kernel, then determine whether timing or that kernel's behavior explains the difference from the passing hosted run.",
+  "scope": [
+    "cli/tests/compat.rs"
+  ]
+}

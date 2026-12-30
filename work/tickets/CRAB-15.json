@@ -1,0 +1,21 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-15"
+  },
+  "title": "Document verification on kernels without nft forward and duplicate",
+  "priority": "P3",
+  "state": "open",
+  "problem": "On OrbStack 7.2.12 aarch64 without a module tree, nft rejects dup and fwd operations with No such file or directory. The admission revision 76765cf fails these same suite cases, and no passing isolated local rerun has been established. Hosted Linux verification passes at b331ceb: CI run 49121645298 (ubuntu-26.04, make test-ci) runs the fuzz, lang_compile, lang_json, lang_list, roundtrip and compat suites green.",
+  "recommendation": "Document the nft forward and duplicate kernel features these suites require and the local module-tree limitation, keeping the hosted CI result as the verification evidence.",
+  "scope": [
+    "tests/fuzz.rs",
+    "tests/lang_compile.rs",
+    "tests/lang_json.rs",
+    "tests/lang_list.rs",
+    "tests/roundtrip.rs",
+    "cli/tests/compat.rs"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/crabtables",
+    "id": "CRAB-18"
+  },
+  "title": "Investigate qualification watchdog pid reuse race",
+  "priority": "P3",
+  "state": "open",
+  "problem": "The watchdog signals a numeric child PID after a timeout, while wait_with_output reaps the child before the done sender is dropped. If the timeout falls between those events and the PID is reused, the signal can target a different process. This ordering risk has not been reproduced. Where: tests/common/qualify.rs:567.",
+  "recommendation": "Prove or exclude the race and use child-owned timeout and cleanup that cannot signal a reused PID.",
+  "scope": [
+    "tests/common/qualify.rs"
+  ]
+}
