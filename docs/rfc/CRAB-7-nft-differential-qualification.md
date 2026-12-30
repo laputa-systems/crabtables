@@ -21,7 +21,7 @@ The existing tests provide useful, distinct kinds of evidence:
 
 Keep these tests. Extend their reusable topology and comparison helpers instead of replacing behavioral evidence with a larger collection of snapshots.
 
-The review in [TODO.md](../../TODO.md) identifies specific counterexamples for the new suite. They are source-traced candidates with runtime reproduction still outstanding. A conformance suite must catch those cases before its passing result is used to justify deployment.
+The review in the [open tickets](../../work/tickets/) identifies specific counterexamples for the new suite. They are source-traced candidates with runtime reproduction still outstanding. A conformance suite must catch those cases before its passing result is used to justify deployment.
 
 ## Design
 

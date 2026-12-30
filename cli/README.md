@@ -22,7 +22,7 @@ nfcrt monitor
 `-o`/`--optimize` is unsupported. The compatibility tests cover a substantial
 corpus, but do not establish equivalence for every expression or transaction.
 Read the [qualification status](https://github.com/laputa-systems/crabtables/blob/main/README.md#compatibility-and-qualification)
-and [open findings](https://github.com/laputa-systems/crabtables/blob/main/TODO.md)
+and [open findings](https://github.com/laputa-systems/crabtables/tree/main/work/tickets)
 before using it as a primary firewall frontend.
 
 ## Installation
